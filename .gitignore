@@ -1,6 +1,5 @@
 _site
 relaton
-Gemfile.lock
 schema_docs
 plain_schemas
 schemas-corpus.yml
