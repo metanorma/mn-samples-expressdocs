@@ -1,0 +1,8 @@
+
+{% capture thing_prefix -%}{{schema.id}}.{{thing.id}}{%- endcapture %}
+
+{% if thing.informal_propositions and thing.informal_propositions.size > 0 %}
+
+{% render "templates/modules/informal_propositions", thing_prefix: thing_prefix, things: thing.informal_propositions %}
+
+{% endif %}

@@ -38,9 +38,9 @@
 
 {% endif %}
 
-{% if thing.informal_propositions.size > 0 %}
+{% if thing.informal_propositions and thing.informal_propositions.size > 0 %}
 {% capture entity_thing_prefix %}{{thing_prefix}}.{{thing.id}}{% endcapture %}
 
-{% render "templates/resources/entity_informal_propositions", things: thing.informal_propositions, thing_prefix: entity_thing_prefix %}
+{% render "templates/resources/informal_propositions", things: thing.informal_propositions, thing_prefix: entity_thing_prefix %}
 
 {% endif %}

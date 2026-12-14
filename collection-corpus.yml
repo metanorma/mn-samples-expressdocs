@@ -1,4 +1,5 @@
 directives:
+  - base-dir: collection
   - documents-inline
 bibdata:
   title:

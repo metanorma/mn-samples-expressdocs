@@ -18,7 +18,7 @@ Unless otherwise specified all modifications are upwardly compatible to the prev
 [data2text,context=schemas.yaml,changes_data=changes.yaml]
 ------
 {% liquid
-assign path_prefix = "schemas/resources/"
+assign path_prefix = "../../schemas/resources/"
 assign path_suffix = ".changes.yaml"
 
 for schema in context.schemas
@@ -38,10 +38,10 @@ assign ordinal_numbers = ordinal_numbers | split: ", "
 assign existing_paths = ""
 
 for path in changes_paths
-assign path_exist = path | file_exist
+assign path_exist = path | file_exist: docfile_directory
 
 if path_exist
-assign data = path | loadfile: "."
+assign data = path | loadfile: docfile_directory
 assign max_change_ver = data.versions.last.version | plus: 0
 
 if max_change_ver > max_version
@@ -96,7 +96,7 @@ The {{ ordinal_numbers[ver] }} edition of this document incorporated the modific
 
 {% for path in existing_paths %}
 
-{% assign data = path | loadfile: "." %}
+{% assign data = path | loadfile: docfile_directory %}
 
 {% comment %} Convert ver and ed.version to strings for type-safe comparison {% endcomment %}
 {% assign ver_str = ver | append: "" %}

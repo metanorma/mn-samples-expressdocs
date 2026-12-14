@@ -3,35 +3,40 @@
 {% liquid
 assign subtitle = "Attribute definitions"
 
-if object_type == "function"
+if object_type == "function" or object_type == "rule"
 assign subtitle = "Argument definitions"
 endif
 
-assign no_attributes = false
-for thing in things
-if thing.remarks.size > 0 and thing.id == "__note" or thing.id == "__example" or thing.id == "__figure"
-assign no_attributes = true
-break
-endif
-endfor
+comment
+An item is printed when it has non-blank text and is not a NOTE, EXAMPLE,
+FIGURE or RETURN item. The heading is printed only when at least one item is
+printed, and only when an earlier call has not printed it already (`found`).
+endcomment
 
-assign remark_not_found = true
+assign printable_count = 0
 for thing in things
-if thing.remarks.size > 0
-assign remark_not_found = false
-break
+assign thing_text = thing.remarks | join: "" | strip
+if thing_text == ""
+continue
 endif
+case thing.id
+when "__note", "__example", "__figure", "return", "RETURN", "RETURNS"
+continue
+endcase
+assign printable_count = printable_count | plus: 1
 endfor
-
 %}
 
-{% unless found or no_attributes or remark_not_found %}
+{% if printable_count > 0 %}
+{% unless found %}
 [underline]#{{ subtitle }}:#
 {% endunless %}
+{% endif %}
 
 {% for thing in things %}
 
-{% if thing.remarks.size > 0 and
+{% assign thing_text = thing.remarks | join: "" | strip %}
+{% if thing_text != "" and
       thing.id != "__note" and
       thing.id != "__example" and
       thing.id != "__figure" %}

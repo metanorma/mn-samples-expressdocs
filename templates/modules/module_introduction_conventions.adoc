@@ -1,6 +1,7 @@
 <<scope>> defines the scope of the application module and summarizes the
-functionality and data covered. <<defns>> lists the words defined in this
-document and gives pointers to words defined elsewhere. The information
+functionality and data covered. The words defined in this document are listed
+in the terms and definitions clause, together with pointers to words defined
+elsewhere. The information
 requirements of the application are specified in <<arm>> using terminology
 appropriate to the application. A graphical representation of the information
 requirements, referred to as the application reference model, is given in

@@ -26,7 +26,11 @@
 {% endif %}
 
 {% if thing.variables.size > 0 %}
-{% render "templates/resources/attribute_definitions", things: thing.variables, object_type: "function", found: found, thing_prefix: function_thing_prefix %}
+{% comment %}
+LOCAL variables are not published (see templates/common_files/_local_variables_check.liquid):
+a described LOCAL variable instead emits a review annotation on the function.
+{% endcomment %}
+{% render "templates/common_files/local_variables_check", definition: thing, anchor: function_thing_prefix %}
 
 {% assign found = true %}
 
