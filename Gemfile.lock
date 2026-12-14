@@ -1105,7 +1105,16 @@ GEM
     rexml (3.4.4)
     rfcxml (0.4.6)
       lutaml-model (~> 0.8.0)
-    rhoella (0.3.0)
+    rhoella (0.3.25)
+      rb_sys (~> 0.9.130)
+    rhoella (0.3.25-aarch64-linux)
+    rhoella (0.3.25-aarch64-linux-musl)
+    rhoella (0.3.25-arm-linux)
+    rhoella (0.3.25-arm-linux-musl)
+    rhoella (0.3.25-arm64-darwin)
+    rhoella (0.3.25-x86_64-darwin)
+    rhoella (0.3.25-x86_64-linux)
+    rhoella (0.3.25-x86_64-linux-musl)
     rhoella-cldr (0.2.4)
     roman-numerals (0.3.0)
     rouge (5.1.0)
@@ -1637,7 +1646,15 @@ CHECKSUMS
   reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
   rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
   rfcxml (0.4.6) sha256=b8d06a6742090a80120a97ecd7247223ddb5219a98de07a014f4218fa1a2aeb5
-  rhoella (0.3.0) sha256=54c29a339c181634e399677a713c6819a78a67efc14aa15c6ad8ca339d8c3979
+  rhoella (0.3.25) sha256=0208cd156744e38d1e32780cc4058c8275c4b3d5c688a4e752bd31a59cd0efa9
+  rhoella (0.3.25-aarch64-linux) sha256=e94951ede3216bf0af6ee01a3620fb609d695597b378536cbfeb3d5eeca77285
+  rhoella (0.3.25-aarch64-linux-musl) sha256=e39624ff0f5f977a506e23e6911a2d5362155cd42fe94dcf9ee3109098f8535a
+  rhoella (0.3.25-arm-linux) sha256=1c6038bab0f0cd6aff8d20f2cfab063a0ec886e07191f70b681833ee0b27c684
+  rhoella (0.3.25-arm-linux-musl) sha256=cebd0b665ff93e5339ae707e454aea621397eb075cd62927f8d211483c91b933
+  rhoella (0.3.25-arm64-darwin) sha256=bfa7f052614d781ca866157820798de8afa4244ea2ce381a6e0fad2cd303d0e2
+  rhoella (0.3.25-x86_64-darwin) sha256=5e497442fe79afcc47f6b58216baab3706eae0c9a60dcd6cd4e62a54d97ee236
+  rhoella (0.3.25-x86_64-linux) sha256=f4a3ff682f3206a8bed1c79662bf10fa1532c28644c212756aa0a24f2836af6a
+  rhoella (0.3.25-x86_64-linux-musl) sha256=0baaaa8263531f277c778b36a608ba10593ae84778d3971cdd91057832dcccc6
   rhoella-cldr (0.2.4) sha256=d97ba27415372594d56687277d313ff3e1b85504503c41579eb21021ec4d9ad5
   roman-numerals (0.3.0) sha256=76f3d7c4b4da10e2352764d3b7d0da27af60eff1fd4c0b02d2415db82908ca24
   rouge (5.1.0) sha256=b77c632842ab7f5147940212f0345808cccfbce864fd5b631d7d12a35ac85452
