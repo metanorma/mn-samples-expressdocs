@@ -4,25 +4,9 @@
 
 {% render "templates/resources/basic_thing", depth: rule_nested_depth, thing_prefix: thing_prefix, thing: thing %}
 
-{% if thing.types.size > 0 %}
-{% render "templates/resources/attribute_definitions", things: thing.types, thing_prefix: rule_thing_prefix %}
+{% render "templates/common_files/rule_arguments", rule: thing, anchor_prefix: rule_thing_prefix, express_type: true %}
 
-{% endif %}
-
-{% if thing.constants.size > 0 %}
-{% render "templates/resources/attribute_definitions", things: thing.constants, thing_prefix: rule_thing_prefix %}
-
-{% endif %}
-
-{% if thing.variables.size > 0 %}
-{% render "templates/resources/attribute_definitions", things: thing.variables, thing_prefix: rule_thing_prefix %}
-
-{% endif %}
-
-{% if thing.parameters.size > 0 %}
-{% render "templates/resources/attribute_definitions", things: thing.parameters, thing_prefix: rule_thing_prefix %}
-
-{% endif %}
+{% render "templates/common_files/local_variables_check", definition: thing, anchor: rule_thing_prefix %}
 
 {% if thing.where_rules.size > 0 %}
 {% render "templates/resources/where_rules", things: thing.where_rules, thing_prefix: rule_thing_prefix %}

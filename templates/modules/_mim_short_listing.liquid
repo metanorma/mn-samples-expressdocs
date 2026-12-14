@@ -5,21 +5,25 @@
 {% render "templates/modules/boilerplates", fetch: "short_listing_intro" %}
 
 [[{{ schema.id }}.short_listing]]
+{% render "templates/common_files/header", schema: schema %}
+
 {% render "templates/common_files/source_code", source: schema.source %}
 
 {% render "templates/modules/interface_notes", schema: schema, all_schemas: all_schemas, xref: "annex_mim_expg" %}
 
-{% render "templates/modules/definitions", definition_type: "MIM type", definitions: schema.types, schema_id: schema.id, depth: 4 %}
+{% assign schema_expg_items = schema.remark_items | where: "id", "__expressg" %}
+{% assign schema_expg_diagrams = schema_expg_items[0].remarks %}
+{% render "templates/modules/definitions", definition_type: "MIM type", definitions: schema.types, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
-{% render "templates/modules/definitions", definition_type: "MIM entity", definitions: schema.entities, schema_id: schema.id, depth: 4 %}
+{% render "templates/modules/definitions", definition_type: "MIM entity", definitions: schema.entities, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
-{% render "templates/modules/definitions", definition_type: "MIM subtype constraint", definitions: schema.subtype_constraints, schema_id: schema.id, depth: 4 %}
+{% render "templates/modules/definitions", definition_type: "MIM subtype constraint", definitions: schema.subtype_constraints, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
-{% render "templates/modules/definitions", definition_type: "MIM function", definitions: schema.functions, schema_id: schema.id, depth: 4 %}
+{% render "templates/modules/definitions", definition_type: "MIM function", definitions: schema.functions, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
-{% render "templates/modules/definitions", definition_type: "MIM constant", definitions: schema.constants, schema_id: schema.id, depth: 4 %}
+{% render "templates/modules/definitions", definition_type: "MIM constant", definitions: schema.constants, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
-{% render "templates/modules/definitions", definition_type: "MIM rule", definitions: schema.rules, schema_id: schema.id, depth: 4 %}
+{% render "templates/modules/definitions", definition_type: "MIM rule", definitions: schema.rules, schema_id: schema.id, depth: 4, diagrams: schema_expg_diagrams %}
 
 [source%unnumbered]
 --

@@ -1,14 +1,22 @@
 
 {% liquid
+assign definition_class = definition._class | split: "::" | last
+
 assign found_type = false
-if definition.underlying_type.items[0].remarks.size > 0
+for item in definition.underlying_type.items
+if item.remarks.size > 0
 assign found_type = true
+break
 endif
+endfor
 
 assign found_attribute = false
-if definition.attributes[0].remarks.size > 0
+for attr in definition.attributes
+if attr.remarks.size > 0
 assign found_attribute = true
+break
 endif
+endfor
 
 assign found_wr = false
 if definition.where_rules.size > 0
@@ -16,14 +24,32 @@ assign found_wr = true
 endif
 
 assign found_ip = false
-if definition.informal_propositions[0].remarks.size > 0
+if definition.informal_propositions
+for ip in definition.informal_propositions
+if ip.remarks.size > 0 or ip.remark_items.size > 0
 assign found_ip = true
+break
+endif
+endfor
 endif
 
 assign found_p = false
 if definition.parameters.size > 0
 assign found_p = true
 endif
+
+assign found_rule = false
+if definition_class == "Rule"
+assign found_rule = true
+endif
+
+assign has_locals = false
+if definition_class == "Function" or definition_class == "Rule"
+if definition.variables.size > 0
+assign has_locals = true
+endif
+endif
+
 %}
 
 {% if found_type %}
@@ -45,10 +71,11 @@ endif
 [underline]#Attribute definitions:#
 
 {% for attr in definition.attributes %}
+{% assign untagged = attr.untagged_remarks | map: "text" %}
 {% if attr.id %}
 [[{{ schema_id }}.{{ definition.id }}.{{ attr.id }}]]
 *{{ attr.id }}*: {% for attr_remark in attr.remarks %}
-{% if attr_remark != null and attr_remark != "" -%}{{ attr_remark }}{%- endif %}
+{% if attr_remark != null and attr_remark != "" -%}{% unless untagged contains attr_remark %}{{ attr_remark }}{% endunless %}{%- endif %}
 {% endfor %}
 
 {% render "templates/common_files/body_remarks", remark_items: attr.remark_items %}
@@ -56,6 +83,13 @@ endif
 {% endfor %}
 {% endif %}
 
+{% capture definition_anchor %}{{ schema_id }}.{{ definition.id }}{% endcapture %}
+
+{% if found_rule %}
+{% render "templates/common_files/rule_arguments", rule: definition, anchor_prefix: definition_anchor %}
+{% endif %}
+
+{% comment %} Where rule declarations {% endcomment %}
 {% if found_wr %}
 [underline]#Formal propositions:#
 
@@ -77,9 +111,20 @@ endif
 {% for ip in definition.informal_propositions %}
 {% if ip.id %}
 [[{{ schema_id }}.{{ definition.id }}.{{ ip.id }}]]
+{% if ip.remarks.size > 0 %}
 *{{ ip.id }}*: {% for ip_remark in ip.remarks %}
 {% if ip_remark != null and ip_remark != "" -%}{{ ip_remark }}{%- endif %}
 {% endfor %}
+{% endif %}
+
+{% for ip_remark_item in ip.remark_items -%}
+{% unless ip_remark_item.id == "__note" or ip_remark_item.id == "__example" or ip_remark_item.id == "__figure" %}
+{% if ip_remark_item.remarks.size > 0 %}*{{ ip.id }}*: {%- endif -%}
+{%- for ip_remark_item_remark in ip_remark_item.remarks -%}
+{{ ip_remark_item_remark }}
+{%- endfor %}
+{% endunless %}
+{%- endfor %}
 
 {% render "templates/common_files/body_remarks", remark_items: ip.remark_items %}
 {% endif %}
@@ -99,4 +144,9 @@ endif
 {% render "templates/common_files/body_remarks", remark_items: p.remark_items %}
 {% endif %}
 {% endfor %}
+{% endif %}
+
+{% comment %} LOCAL variables are not published; documented ones raise a review annotation {% endcomment %}
+{% if has_locals %}
+{% render "templates/common_files/local_variables_check", definition: definition, anchor: definition_anchor %}
 {% endif %}

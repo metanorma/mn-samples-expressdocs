@@ -8,6 +8,8 @@
 
 {% render "templates/resources/boilerplates", object_type: "schema", id: thing.id %}
 
+{% render "templates/common_files/header", schema: thing %}
+
 {% render "templates/common_files/body_remarks", remark_items: thing.remark_items %}
 
 {% render "templates/common_files/source_code", schema: thing, all_schemas: all_schemas %}

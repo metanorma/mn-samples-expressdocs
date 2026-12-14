@@ -1,0 +1,38 @@
+{% comment %}
+LOCAL variables of a FUNCTION or RULE are not published.
+
+A description written for a LOCAL variable is therefore dropped, and a review
+annotation is emitted instead, so that the author can move the text:
+
+* a LOCAL variable used in a RETURN statement holds the result: the result is
+  to be documented in the body of the FUNCTION's description;
+* any other documented LOCAL variable is reported as unpublished.
+
+The RETURN check works on the declaration source with spaces and newlines
+removed, so it matches `RETURN (n)`, `RETURN(n)` and RETURNs nested in IF or
+CASE statements; it does not match expressions such as `RETURN (n + 1)`.
+
+Parameters:
+  definition -- the FUNCTION or RULE
+  anchor     -- anchor of the declaration (target of the review annotation)
+{% endcomment %}
+{%- assign compact_source = definition.source | strip_newlines | remove: " " | upcase -%}
+{%- for v in definition.variables -%}
+{%- assign v_text = v.remarks | join: "" | strip -%}
+{%- if v_text == "" -%}{%- continue -%}{%- endif -%}
+{%- assign v_up = v.id | upcase -%}
+{%- assign return_pattern = "RETURN(" | append: v_up | append: ")" %}
+
+[reviewer="Annotated EXPRESS",from={{ anchor }}]
+****
+{% if compact_source contains return_pattern -%}
+The LOCAL variable *{{ v.id }}* of *{{ definition.id }}* is returned by the
+function and has a description. The result is to be documented in the body of
+the description of the function; the description of *{{ v.id }}* is not
+published.
+{%- else -%}
+The LOCAL variable *{{ v.id }}* of *{{ definition.id }}* has a description.
+Descriptions of LOCAL variables are not published.
+{%- endif %}
+****
+{% endfor -%}

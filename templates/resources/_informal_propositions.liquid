@@ -1,6 +1,6 @@
 {% assign found = false %}
 {% for thing in things %}
-{% if thing.remarks.size > 0 %}
+{% if thing.remarks.size > 0 or thing.remark_items.size > 0 %}
 {% assign found = true %}
 {% endif %}
 {% endfor %}
@@ -13,9 +13,20 @@
 
 [[{{thing_prefix}}.{{thing.id}}]]
 [type=express]
+{% if thing.remarks.size > 0 %}
 **{{ thing.id }}**: {% for thing_remark in thing.remarks %}
 {% if thing_remark != null and thing_remark != "" -%}{{ thing_remark }}{%- endif %}
 {% endfor %}
+{% endif %}
+
+{% for thing_remark_item in thing.remark_items -%}
+{% unless thing_remark_item.id == "__note" or thing_remark_item.id == "__example" or thing_remark_item.id == "__figure" %}
+{% if thing_remark_item.remarks.size > 0 %}**{{ thing.id }}**: {% endif %}
+{% for thing_remark_item_remark in thing_remark_item.remarks -%}
+{{ thing_remark_item_remark }}
+{%- endfor %}
+{% endunless %}
+{%- endfor %}
 
 {% render "templates/common_files/body_remarks", remark_items: thing.remark_items %}
 

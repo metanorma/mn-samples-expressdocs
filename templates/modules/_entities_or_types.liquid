@@ -1,0 +1,10 @@
+{% if things.size > 0 %}
+
+{% for thing in things %}
+{% assign nested_depth = depth | plus: 1 %}
+
+{% render "templates/modules/entity_or_type", schema: schema, thing: thing, depth: nested_depth %}
+
+{% endfor %}
+
+{% endif %}

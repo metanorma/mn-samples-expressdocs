@@ -1,0 +1,47 @@
+{% comment %}
+Argument definitions of a RULE (shared by resources/_rule.liquid and
+modules/_attributes.liquid).
+
+The arguments of a RULE are the entity data types of its FOR clause
+(`rule.applies_to`). Their descriptions reach the model as `remark_items`
+whose id is the last segment of the annotation key, spelled as in the key.
+
+* Only a remark item whose id matches a FOR argument (case-insensitively)
+  is an argument definition; anything else in `remark_items` (`__note`,
+  `__example`, `__figure`) is skipped. A NOTE or EXAMPLE of a where rule
+  (`<rule>.wr:WR1.__note`) is attached to the where rule by expressir
+  2.4.44 and later, and is rendered with that where rule.
+* The argument is printed with the spelling declared in the schema.
+* A blank annotation block (stored as `[]` or `[""]`) is skipped without
+  hiding the arguments that follow it.
+* The heading is printed once, and only when at least one argument is printed.
+
+Parameters:
+  rule          -- the RULE
+  anchor_prefix -- "<schema>.<rule>"
+  express_type  -- true to add `[type=express]` (resource documents)
+{% endcomment %}
+{%- assign heading_done = false -%}
+{%- for arg in rule.applies_to -%}
+{%- assign arg_key = arg.id | downcase -%}
+{%- for r in rule.remark_items -%}
+{%- assign r_key = r.id | downcase -%}
+{%- if r_key != arg_key -%}{%- continue -%}{%- endif -%}
+{%- assign r_text = r.remarks | join: "" | strip -%}
+{%- if r_text == "" -%}{%- continue -%}{%- endif -%}
+{%- unless heading_done %}
+
+[underline]#Argument definitions:#
+{% assign heading_done = true -%}
+{%- endunless %}
+
+[[{{ anchor_prefix }}.{{ arg.id }}]]{% if express_type %}
+[type=express]{% endif %}
+*{{ arg.id }}*: {% for r_remark in r.remarks %}
+{% if r_remark != null and r_remark != "" -%}{{ r_remark }}{%- endif %}
+{% endfor %}
+
+{% render "templates/common_files/body_remarks", remark_items: r.remark_items %}
+{%- break -%}
+{%- endfor -%}
+{%- endfor -%}

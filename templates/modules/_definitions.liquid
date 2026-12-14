@@ -12,6 +12,20 @@
 
 {% assign index_term_type = definition_type | split: " " | first | append: " object definition" %}
 
+{% comment %} EXPRESS-G diagrams draw entities and types only (#770) {% endcomment %}
+{% assign show_expg_icon = false %}
+{% if definition_type contains "entity" or definition_type contains "type" %}
+{% assign show_expg_icon = true %}
+{% endif %}
+
+{% comment %}
+Diagram that lists this definition (#769): the first __expressg block
+whose svgmap list names `<<express:<schema>.<definition>>>` wins; 
+the annex anchors each diagram line as `[[<schema>.expg<N>]]`
+(templates/common_files/diagrams.liquid). Definitions shown in no
+diagram keep the schema-level target.
+{% endcomment %}
+
 [type=express]
 {{ equalsigns }} {{ definition_type }} definitions
 
@@ -19,9 +33,19 @@
 
 {% for definition in definitions %}
 
+{% assign definition_diagram_index = "" %}
+{% if show_expg_icon and diagrams %}
+{% assign definition_expg_ref = "<<express:" | append: schema_id | append: "." | append: definition.id | append: ">>" %}
+{% for diagram_line in diagrams %}
+{% if definition_diagram_index == "" and diagram_line contains definition_expg_ref %}
+{% assign definition_diagram_index = forloop.index %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
 {% comment %} Encode heading, with xref to EXPRESS diagram {% endcomment %}
 [[{{ schema_id }}.{{ definition.id }}]]
-{{ equalsigns | append: "="}} {{ definition.id }} <<{{ schema_id }}.expg2,image:../templates/common_files/expg.gif[]>>((({{ definition.id }},{{ index_term_type }})))
+{{ equalsigns | append: "="}} {{ definition.id }}{% if show_expg_icon %}{% if definition_diagram_index != "" %} <<{{ schema_id }}.expg{{ definition_diagram_index }},image:../../../templates/common_files/expg.gif[]>>{% else %} <<expg.{{ schema_id | downcase }},image:../../../templates/common_files/expg.gif[]>>{% endif %}{% endif %}((({{ definition.id }},{{ index_term_type }})))
 
 {% assign remarks_text = definition.remarks | join: " " | strip %}
 {% if remarks_text != blank %}

@@ -173,16 +173,16 @@ version of the application modules. However, use of predefined templates
 
 {% liquid
 
-assign path_prefix  = "schemas/modules/"
+assign path_prefix  = "../../schemas/modules/"
 assign schema_path = schema.file | split: "schemas/modules/" | last
 assign schema_name = schema_path | split: "/" | first
 assign mapping_path = schema_name | prepend: path_prefix | append: "/mapping.yaml"
 
-assign path_exist = mapping_path | file_exist
+assign path_exist = mapping_path | file_exist: docfile_directory
 %}
 
 {% if path_exist %}
-{% assign data = mapping_path | loadfile: "." %}
+{% assign data = mapping_path | loadfile: docfile_directory %}
 {% for item in data.ae %}
 
 {% if item.entity contains "<<express:" %}
@@ -199,8 +199,15 @@ MIM element:: {{ aimelt_display }}
 
 {% for subitem in item.aa %}
 
+{% assign subitem_attr_name = subitem.attribute %}
+{% if subitem_attr_name contains "RENAMED" %}
+{% assign subitem_attr_name = subitem_attr_name | split: "RENAMED" | last | strip %}
+{% else %}
+{% assign subitem_attr_name = subitem_attr_name | split: "." | last %}
+{% endif %}
+
 {% capture subitem_attr -%}
-<<{{ entity_schema_path }}.{{ subitem.attribute }},{{ subitem.attribute }}>>
+<<{{ entity_schema_path }}.{{ subitem_attr_name }},{{ subitem.attribute }}>>
 {%- endcapture %}
 
 {% assign assertion_display = subitem.assertion_to %}
