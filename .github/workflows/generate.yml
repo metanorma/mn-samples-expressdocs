@@ -38,7 +38,7 @@ jobs:
         run: bundle install --jobs 4
 
       - name: Metanorma generate site
-        uses: actions-mn/build-and-publish@main
+        uses: actions-mn/build-and-publish@v1
         with:
           agree-to-terms: true
           use-bundler: true
